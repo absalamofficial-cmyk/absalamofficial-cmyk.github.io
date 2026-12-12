@@ -1,19 +1,6 @@
 {
-  "updated_at": "2026-12-12T13:45:00Z",
+  "updated_at": "2026-12-12T13:50:00Z",
   "apps": [
-    {
-      "id": "SmartSpinCAM Pro v1.1",
-      "name": "SmartSpinCAM Pro",
-      "full_name": "SmartSpinCAM Pro v1.1 — CNC Metal Spinning CAM",
-      "tag": "Windows CAM Suite",
-      "description": "Offline industrial CNC metal spinning CAM suite with 3-zone mandrel solver, 40-alloy metallurgy database, 2D/3D simulation, and G-code editor (.NET 4.8).",
-      "icon": "ab_android_developer_512.png",
-      "installs": "v1.1.1 · 6.16 MB",
-      "score": null,
-      "ratings": null,
-      "actionLabel": "Download EXE ⬇",
-      "url": "https://github.com/absalamofficial-cmyk/absalamofficial-cmyk.github.io/releases/download/v1.1/SmartSpinCAM_Pro_Setup_v1.1.1.exe"
-    },
     {
       "id": "com.machinist.toolbox",
       "name": "Machinist Nexus",
