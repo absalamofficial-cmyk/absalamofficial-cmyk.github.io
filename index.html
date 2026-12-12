@@ -33,7 +33,7 @@
       --glow-shadow: 0 10px 40px -10px rgba(0, 242, 254, 0.3);
     }
 
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -835,7 +835,7 @@
             </div>
             <h1>Precision Engineering,<br /><span class="gradient-text">Shipped as Apps.</span></h1>
             <p>
-              I build industrial CNC calculators, Islamic utilities, and real-time multiplayer systems end-to-end. Transforming workshop-floor math into high-performance Android applications.
+              I build industrial CNC calculators, Windows CAM suites, Islamic utilities, and real-time multiplayer systems end-to-end. Transforming workshop-floor math into high-performance software.
             </p>
             
             <div class="stats-shelf">
@@ -855,6 +855,7 @@
 
             <div class="btn-wrap">
               <a href="#apps" class="btn btn-gradient">Explore Apps</a>
+              <a href="https://github.com/absalamofficial-cmyk/absalamofficial-cmyk.github.io/releases/download/v1.1/SmartSpinCAM_Pro_Setup_v1.1.1.exe" class="btn btn-glass">Download SmartSpinCAM v1.1</a>
               <a href="#contact" class="btn btn-glass">Get in Touch</a>
             </div>
           </div>
@@ -879,15 +880,15 @@
         <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
           <div class="badge-pill">Portfolio</div>
           <div class="badge-pill live">
-            <span class="pulse-dot"></span> <span id="liveSyncText">Google Play Synced</span>
+            <span class="pulse-dot"></span> <span id="liveSyncText">Releases & Store Synced</span>
           </div>
         </div>
         <h2 class="section-title">Production <span class="gradient-text">Applications</span></h2>
-        <p class="section-subtitle">Real-time statistics & download volumes pulled directly from the public Google Play Store catalog.</p>
+        <p class="section-subtitle">Windows desktop engineering suites and real-time Android applications built for workshop and everyday use.</p>
 
         <div class="apps-grid" id="appsGrid">
           <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
-            Connecting to Google Play registry...
+            Connecting to application registry...
           </div>
         </div>
       </div>
@@ -904,7 +905,7 @@
               With over a decade of hands-on expertise operating and programming <strong>industrial CNC machines</strong>—including CNC Lathes, Milling Centers, and Siemens Sinumerik 828D systems—I know the exact friction between shop-floor execution and desktop software.
             </p>
             <p>
-              I eliminate that friction by building native, offline-first Android solutions that deliver high-precision engineering algorithms, real-time machining calculations, and workshop-proven reliability directly into operators' hands.
+              I eliminate that friction by building native, offline-first Windows desktop and Android solutions that deliver high-precision engineering algorithms, real-time machining calculations, and workshop-proven reliability directly into operators' hands.
             </p>
           </div>
 
@@ -914,7 +915,7 @@
               <div class="tag-cluster">
                 <span class="tag">CNC Turning</span>
                 <span class="tag">CNC Milling</span>
-                <span class="tag">CNC Programming</span>
+                <span class="tag">Metal Spinning CAM</span>
                 <span class="tag">G-Code Parsing</span>
                 <span class="tag">Sinumerik 828D</span>
                 <span class="tag">Speeds &amp; Feeds Engine</span>
@@ -922,12 +923,12 @@
             </div>
 
             <div class="skill-card">
-              <h4>Modern Android Core</h4>
+              <h4>Modern Android & Desktop Core</h4>
               <div class="tag-cluster">
                 <span class="tag">Kotlin</span>
                 <span class="tag">Jetpack Compose</span>
+                <span class="tag">.NET 4.8 / WinForms</span>
                 <span class="tag">Coroutines / Flow</span>
-                <span class="tag">Real-Time DSP</span>
                 <span class="tag">Firebase</span>
                 <span class="tag">R8 Hardening</span>
               </div>
@@ -960,9 +961,9 @@
           </div>
 
           <div class="tl-node">
-            <div class="tl-era">Machinist Suite</div>
-            <div class="tl-heading">SmartTurn, SmartMill &amp; Machinist Nexus</div>
-            <div class="tl-text">High-accuracy calculation engines trusted by CNC operators for tool wear optimization, speed calculations, and cycle times.</div>
+            <div class="tl-era">Machinist & CAM Suite</div>
+            <div class="tl-heading">SmartSpinCAM Pro, SmartTurn, SmartMill &amp; Machinist Nexus</div>
+            <div class="tl-text">High-accuracy calculation and CAM engines trusted by CNC operators for metal spinning toolpaths, G-code generation, tool wear optimization, and cycle times.</div>
           </div>
 
           <div class="tl-node">
@@ -984,7 +985,7 @@
       <div class="container">
         <div class="contact-card">
           <h2>Let's Engineer Something <span class="gradient-text">Exceptional.</span></h2>
-          <p>Available for technical collaborations, specialized native Android software, and industrial process automation.</p>
+          <p>Available for technical collaborations, specialized Windows &amp; native Android software, and industrial process automation.</p>
           <div class="btn-wrap" style="justify-content: center;">
             <a href="mailto:salamkhan.apps@gmail.com" class="btn btn-gradient">Send Inquiry</a>
             <a href="https://play.google.com/store/apps/dev?id=7303471421479319477" target="_blank" rel="noopener" class="btn btn-glass">Google Play Dev Profile ↗</a>
@@ -998,6 +999,7 @@
     <div class="container">
       <div class="footer-links">
         <a href="mailto:salamkhan.apps@gmail.com">salamkhan.apps@gmail.com</a>
+        <a href="https://github.com/absalamofficial-cmyk/absalamofficial-cmyk.github.io/releases/tag/v1.1" target="_blank" rel="noopener">SmartSpinCAM v1.1 Release</a>
         <a href="https://play.google.com/store/apps/dev?id=7303471421479319477" target="_blank" rel="noopener">Play Store</a>
         <a href="#top">Back to Top</a>
       </div>
@@ -1009,6 +1011,18 @@
     const FALLBACK_DATA = {
       "updated_at": null,
       "apps": [
+        {
+          id: "SmartSpinCAM Pro v1.1",
+          name: "SmartSpinCAM Pro",
+          tag: "Windows CAM Suite",
+          description: "Offline industrial CNC metal spinning CAM suite with 3-zone mandrel solver, 40-alloy metallurgy database, 2D/3D simulation, and G-code editor (.NET 4.8).",
+          icon: "ab_android_developer_512.png",
+          installs: "v1.1.1 · 6.16 MB",
+          score: null,
+          ratings: 0,
+          actionLabel: "Download EXE ⬇",
+          url: "https://github.com/absalamofficial-cmyk/absalamofficial-cmyk.github.io/releases/download/v1.1/SmartSpinCAM_Pro_Setup_v1.1.1.exe"
+        },
         { id: "com.machinist.toolbox", name: "Machinist Nexus", tag: "Engineering Tools", description: "AI-assisted machining calculators — milling, turning, threads, gears — with an offline Mach-AI assistant.", icon: "https://play-lh.googleusercontent.com/WU0P8_wKhSW8t03o3wGBScu3WRSP1BvbZmRZ6OJHbDZKyF275kqxs5C-XqJ42C7xLClULB2LUzj6pPjS-Zwmxbg=s256", installs: "50+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.machinist.toolbox" },
         { id: "com.turningcalculator.pro", name: "SmartTurn", tag: "Engineering Tools", description: "CNC turning calculator — cutting speed, feed rate, MRR, and tool life across 25+ materials.", icon: "https://play-lh.googleusercontent.com/TGcV0eSSEkty8V4JWuju4AIdXSZ4j0AXwWzwmm77D8kLNxNBPXr49NQhzkCdMNGrE3xUzybOLZUZK7ezoVZX6Q=s256", installs: "100+", score: 5.0, ratings: 7, url: "https://play.google.com/store/apps/details?id=com.turningcalculator.pro" },
         { id: "com.cncmilling.calculator", name: "SmartMill", tag: "Engineering Tools", description: "CNC milling calculator with physical-accuracy engine, offline machine library, and PDF reports.", icon: "https://play-lh.googleusercontent.com/YLth2dlS03McruSAjK5SilcJqNhs0G72hrjQZuhNC3n5FRsDxdr6lenXzzn-JJpSL-Bg0Cnc-yI-JQdhaDt9Hg=s256", installs: "100+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.cncmilling.calculator" },
@@ -1020,7 +1034,7 @@
     };
 
     function getTagClass(tag) {
-      if (tag.includes('Engineering')) return 'chip-eng';
+      if (tag.includes('Engineering') || tag.includes('CAM') || tag.includes('Windows')) return 'chip-eng';
       if (tag.includes('Islamic')) return 'chip-islamic';
       if (tag.includes('Utility') || tag.includes('Tool')) return 'chip-tool';
       return 'chip-game';
@@ -1037,6 +1051,8 @@
         const ratingMarkup = (app.score && Number(app.score) > 0)
           ? `<span class="star">★ ${Number(app.score).toFixed(1)}</span>`
           : '';
+
+        const ctaText = app.actionLabel || 'Install ↗';
 
         card.innerHTML = `
           <div>
@@ -1055,7 +1071,7 @@
               ${ratingMarkup}
               <span>${app.installs}</span>
             </div>
-            <a class="btn-store" href="${app.url}" target="_blank" rel="noopener">Install ↗</a>
+            <a class="btn-store" href="${app.url}" target="_blank" rel="noopener">${ctaText}</a>
           </div>
         `;
         grid.appendChild(card);
