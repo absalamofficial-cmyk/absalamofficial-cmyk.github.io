@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-12T13:50:00Z",
+  "updated_at": "2026-12-12T09:20:50Z",
   "apps": [
     {
       "id": "com.machinist.toolbox",
       "name": "Machinist Nexus",
       "full_name": "Machinist Nexus: Calculators",
       "tag": "Engineering Tools",
-      "description": "AI-assisted machining calculators — milling, turning, threads, gears — with an offline Mach-AI assistant.",
+      "description": "AI-assisted machining calculators \u2014 milling, turning, threads, gears \u2014 with an offline Mach-AI assistant.",
       "icon": "https://play-lh.googleusercontent.com/WU0P8_wKhSW8t03o3wGBScu3WRSP1BvbZmRZ6OJHbDZKyF275kqxs5C-XqJ42C7xLClULB2LUzj6pPjS-Zwmxbg",
       "installs": "100+",
       "score": null,
@@ -18,7 +18,7 @@
       "name": "SmartTurn",
       "full_name": "SmartTurn :CNC Turning Calc",
       "tag": "Engineering Tools",
-      "description": "CNC turning calculator — cutting speed, feed rate, MRR, and tool life across 25+ materials.",
+      "description": "CNC turning calculator \u2014 cutting speed, feed rate, MRR, and tool life across 25+ materials.",
       "icon": "https://play-lh.googleusercontent.com/TGcV0eSSEkty8V4JWuju4AIdXSZ4j0AXwWzwmm77D8kLNxNBPXr49NQhzkCdMNGrE3xUzybOLZUZK7ezoVZX6Q",
       "installs": "100+",
       "score": null,
@@ -42,7 +42,7 @@
       "name": "Smart Spin",
       "full_name": "Smart Spin:Metal Forming Suite",
       "tag": "Engineering Tools",
-      "description": "Precision analysis for Metal Spinning, Shear Spinning & Flow Forming — materials, mandrel geometry, and forming forces.",
+      "description": "Precision analysis for Metal Spinning, Shear Spinning & Flow Forming \u2014 materials, mandrel geometry, and forming forces.",
       "icon": "https://play-lh.googleusercontent.com/sSi-k7LFO7PsFKIDGTUT7Ob7ZjxxqetvONJB9HlxUC4gLUfrdycSOJ4Fn0tkWyi59MC9p6Uay8Cc-mLipzc4BQ",
       "installs": "10+",
       "score": null,
