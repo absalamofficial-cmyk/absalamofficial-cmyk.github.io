@@ -556,6 +556,7 @@
       align-items: center;
       padding-top: 18px;
       border-top: 1px solid var(--border-subtle);
+      gap: 12px;
     }
 
     .store-stats {
@@ -577,10 +578,11 @@
       font-weight: 700;
       color: var(--neon-cyan);
       text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 4px;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
     .btn-store:hover {
@@ -855,7 +857,7 @@
 
             <div class="btn-wrap">
               <a href="#apps" class="btn btn-gradient">Explore Apps</a>
-              <a href="https://github.com/absalamofficial-cmyk/absalamofficial-cmyk.github.io/releases/download/v1.1/SmartSpinCAM_Pro_Setup_v1.1.1.exe" class="btn btn-glass">Download SmartSpinCAM v1.1</a>
+              <a href="https://github.com/absalamofficial-cmyk/absalamofficial-cmyk.github.io/releases/download/v1.1/SmartSpinCAM_Pro_Setup_v1.1.1.exe" download class="btn btn-glass">Download SmartSpinCAM v1.1</a>
               <a href="#contact" class="btn btn-glass">Get in Touch</a>
             </div>
           </div>
@@ -1023,13 +1025,14 @@
           actionLabel: "Download EXE ⬇",
           url: "https://github.com/absalamofficial-cmyk/absalamofficial-cmyk.github.io/releases/download/v1.1/SmartSpinCAM_Pro_Setup_v1.1.1.exe"
         },
-        { id: "com.machinist.toolbox", name: "Machinist Nexus", tag: "Engineering Tools", description: "AI-assisted machining calculators — milling, turning, threads, gears — with an offline Mach-AI assistant.", icon: "https://play-lh.googleusercontent.com/WU0P8_wKhSW8t03o3wGBScu3WRSP1BvbZmRZ6OJHbDZKyF275kqxs5C-XqJ42C7xLClULB2LUzj6pPjS-Zwmxbg=s256", installs: "50+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.machinist.toolbox" },
+        { id: "com.machinist.toolbox", name: "Machinist Nexus", tag: "Engineering Tools", description: "AI-assisted machining calculators — milling, turning, threads, gears — with an offline Mach-AI assistant.", icon: "https://play-lh.googleusercontent.com/WU0P8_wKhSW8t03o3wGBScu3WRSP1BvbZmRZ6OJHbDZKyF275kqxs5C-XqJ42C7xLClULB2LUzj6pPjS-Zwmxbg=s256", installs: "100+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.machinist.toolbox" },
         { id: "com.turningcalculator.pro", name: "SmartTurn", tag: "Engineering Tools", description: "CNC turning calculator — cutting speed, feed rate, MRR, and tool life across 25+ materials.", icon: "https://play-lh.googleusercontent.com/TGcV0eSSEkty8V4JWuju4AIdXSZ4j0AXwWzwmm77D8kLNxNBPXr49NQhzkCdMNGrE3xUzybOLZUZK7ezoVZX6Q=s256", installs: "100+", score: 5.0, ratings: 7, url: "https://play.google.com/store/apps/details?id=com.turningcalculator.pro" },
         { id: "com.cncmilling.calculator", name: "SmartMill", tag: "Engineering Tools", description: "CNC milling calculator with physical-accuracy engine, offline machine library, and PDF reports.", icon: "https://play-lh.googleusercontent.com/YLth2dlS03McruSAjK5SilcJqNhs0G72hrjQZuhNC3n5FRsDxdr6lenXzzn-JJpSL-Bg0Cnc-yI-JQdhaDt9Hg=s256", installs: "100+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.cncmilling.calculator" },
         { id: "com.metalspinning.calculator", name: "Smart Spin", tag: "Engineering Tools", description: "Precision analysis for CNC metal spinning, tooling profiles, and forming forces.", icon: "https://play-lh.googleusercontent.com/sSi-k7LFO7PsFKIDGTUT7Ob7ZjxxqetvONJB9HlxUC4gLUfrdycSOJ4Fn0tkWyi59MC9p6Uay8Cc-mLipzc4BQ=s256", installs: "10+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.metalspinning.calculator" },
-        { id: "com.ramzan.prayer.hadees", name: "Deenly", tag: "Islamic Lifestyle", description: "Prayer times, smart Azan alarms, Hadith library, Tilawat, and a 3D Qibla compass.", icon: "https://play-lh.googleusercontent.com/al_6vOLbcyyf2AEopVSqjsLDMwD6beAQyq5mzAQvG8UFjEcO3R99sKmviMBce0go5BOQ-L7e6ZS3m6VyRWnP=s256", installs: "100+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.ramzan.prayer.hadees" },
-        { id: "com.al.alishaat", name: "Al-Fajar", tag: "Islamic Audio Library", description: "Free, ad-free audio library of Tafseer, Dars-e-Hadith, Bayanat, and Tilawat with offline downloads.", icon: "https://play-lh.googleusercontent.com/YN_UXRulxoQZLTW21LavjXwdU17v9ANDRxZg50Vm-lRoXEZBKQKXmBNB9TPdqW9h8ctDBmsdH5wjwi0lIhUwyg=s256", installs: "10+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.al.alishaat" },
-        { id: "com.ludomaster.pk", name: "LudoMaster", tag: "Game", description: "Real-time multiplayer Ludo with private rooms, global leaderboard, and glass-morphic UI.", icon: "https://play-lh.googleusercontent.com/3IIXri1UggJlQ44xIyF5ZqLNkEks1UFpG_Wod_awlURE5-qchn3Us1Lu3feFm54JFh9BIwlJ4VM4b2zR6Jih2vs=s256", installs: "100+", score: 4.0, ratings: 10, url: "https://play.google.com/store/apps/details?id=com.ludomaster.pk" }
+        { id: "com.ramzan.prayer.hadees", name: "Deenly", tag: "Islamic Lifestyle", description: "Prayer times, smart Azan alarms, Hadith library, Tilawat, and a 3D Qibla compass.", icon: "https://play-lh.googleusercontent.com/7G4JkHMQbROL6eYmu0JzwU6Hgn-XidPq19PWLAX1JKYmtcwqS5eySVjaxcvUG02xbvaJ8ZyB__ktDalTeklE-A=s256", installs: "100+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.ramzan.prayer.hadees" },
+        { id: "com.al.alishaat", name: "Al-Fajar", tag: "Islamic Audio Library", description: "Free, ad-free audio library of Tafseer, Dars-e-Hadith, Bayanat, and Tilawat with offline downloads.", icon: "https://play-lh.googleusercontent.com/yvnWiqA8FUJdkPYzUTYQMMhZY3nEjlLF8s1UnEZersHNb_Q-A1__mXqIuEFatx8EvNxXm3mDTDDkRlHXJM4VE8g=s256", installs: "50+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.al.alishaat" },
+        { id: "com.ludomaster.pk", name: "LudoMaster", tag: "Game", description: "Real-time multiplayer Ludo with private rooms, global leaderboard, and glass-morphic UI.", icon: "https://play-lh.googleusercontent.com/3IIXri1UggJlQ44xIyF5ZqLNkEks1UFpG_Wod_awlURE5-qchn3Us1Lu3feFm54JFh9BIwlJ4VM4b2zR6Jih2vs=s256", installs: "1,000+", score: 4.0, ratings: 10, url: "https://play.google.com/store/apps/details?id=com.ludomaster.pk" },
+        { id: "com.pdfviewer.pk", name: "PDF Viewer", tag: "Utility", description: "Fast, lightweight PDF viewer with offline reading, smooth zoom, and easy file management.", icon: "https://play-lh.googleusercontent.com/aLMot4kWBE60lR85cABGuDxfbpDfwbrzE6onKZ0GqS80IcrtxrQPWS0-g9BTNIIs0FMVdTvw8_6-eicwPmcPLcg=s256", installs: "50+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.pdfviewer.pk" }
       ]
     };
 
@@ -1052,7 +1055,11 @@
           ? `<span class="star">★ ${Number(app.score).toFixed(1)}</span>`
           : '';
 
-        const ctaText = app.actionLabel || 'Install ↗';
+        const isDownload = Boolean(app.actionLabel) || /\.exe(\?|$)/i.test(app.url || '');
+        const ctaText = app.actionLabel || (isDownload ? 'Download EXE ⬇' : 'Install ↗');
+        const linkAttrs = isDownload
+          ? 'download target="_blank" rel="noopener"'
+          : 'target="_blank" rel="noopener"';
 
         card.innerHTML = `
           <div>
@@ -1071,7 +1078,7 @@
               ${ratingMarkup}
               <span>${app.installs}</span>
             </div>
-            <a class="btn-store" href="${app.url}" target="_blank" rel="noopener">${ctaText}</a>
+            <a class="btn-store" href="${app.url}" ${linkAttrs}>${ctaText}</a>
           </div>
         `;
         grid.appendChild(card);
