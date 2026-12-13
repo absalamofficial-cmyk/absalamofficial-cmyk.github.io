@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Abdus Salam — Precision Engineering & Android Architect</title>
   <meta name="description" content="Abdus Salam — Mechanical Engineer & Android Developer from Maidan Dir Lower. Building high-precision CNC toolsets, Windows CAM suites, Islamic digital platforms, and multiplayer games." />
-  
+  <meta name="theme-color" content="#050811" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -13,11 +14,11 @@
   <style>
     :root {
       --bg-dark: #050811;
-      --bg-surface: rgba(13, 20, 38, 0.7);
+      --bg-surface: rgba(13, 20, 38, 0.6);
       --bg-surface-hover: rgba(22, 34, 64, 0.85);
       --border-glow: rgba(0, 242, 254, 0.18);
       --border-subtle: rgba(255, 255, 255, 0.08);
-      
+
       --neon-cyan: #00f2fe;
       --electric-blue: #4facfe;
       --radiant-purple: #9b51e0;
@@ -28,987 +29,738 @@
       --text-white: #ffffff;
       --text-light: #e2e8f0;
       --text-muted: #8492a6;
+      --text-body: #a4b3ca;
+
       --radius-xl: 24px;
       --radius-md: 14px;
       --glow-shadow: 0 10px 40px -10px rgba(0, 242, 254, 0.3);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       background-color: var(--bg-dark);
       color: var(--text-light);
       line-height: 1.6;
       overflow-x: hidden;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .cursor-spotlight {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 242, 254, 0.08), rgba(155, 81, 224, 0.04), transparent 70%);
-      pointer-events: none;
-      z-index: 1;
-      transform: translate(-50%, -50%);
-      transition: opacity 0.3s ease;
-      opacity: 0;
-      will-change: transform;
-    }
+    img { max-width: 100%; }
+    a { color: inherit; }
+    ::selection { background: rgba(0, 242, 254, 0.3); color: #fff; }
 
+    /* ---------- Background layers ---------- */
     .aurora-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
     }
-
     .aurora-grid {
-      position: absolute;
-      inset: 0;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 50px 50px;
-      mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 80%);
-      -webkit-mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 80%);
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 50% 30%, black 35%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 30%, black 35%, transparent 80%);
+      animation: gridDrift 30s linear infinite;
     }
-
     .aurora-blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(100px);
-      opacity: 0.35;
+      position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.32;
       animation: drift 22s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
     }
-
-    .blob-1 {
-      width: 600px;
-      height: 600px;
-      background: linear-gradient(135deg, var(--neon-cyan), var(--electric-blue));
-      top: -15%;
-      left: -10%;
-    }
-
-    .blob-2 {
-      width: 550px;
-      height: 550px;
-      background: linear-gradient(135deg, var(--radiant-purple), var(--cyber-pink));
-      top: 25%;
-      right: -10%;
-      animation-duration: 28s;
-      animation-delay: -5s;
-    }
-
-    .blob-3 {
-      width: 500px;
-      height: 500px;
-      background: linear-gradient(135deg, var(--emerald-glow), var(--neon-cyan));
-      bottom: -10%;
-      left: 20%;
-      animation-duration: 25s;
-    }
+    .blob-1 { width: 620px; height: 620px; background: linear-gradient(135deg, var(--neon-cyan), var(--electric-blue)); top: -18%; left: -12%; }
+    .blob-2 { width: 560px; height: 560px; background: linear-gradient(135deg, var(--radiant-purple), var(--cyber-pink)); top: 30%; right: -12%; animation-duration: 28s; animation-delay: -5s; }
+    .blob-3 { width: 500px; height: 500px; background: linear-gradient(135deg, var(--emerald-glow), var(--neon-cyan)); bottom: -12%; left: 20%; animation-duration: 25s; }
 
     @keyframes drift {
-      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
       100% { transform: translate(80px, 60px) scale(1.15) rotate(45deg); }
+    }
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 56px 56px; }
+    }
+
+    .cursor-glow {
+      position: fixed; top: 0; left: 0; width: 520px; height: 520px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,242,254,0.09), rgba(155,81,224,0.04) 45%, transparent 70%);
+      pointer-events: none; z-index: 1; transform: translate(-50%, -50%);
+      opacity: 0; transition: opacity 0.4s ease; will-change: transform;
+    }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 200;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--electric-blue), var(--radiant-purple), var(--cyber-pink));
+      transform-origin: 0 50%; transform: scaleX(0);
+      box-shadow: 0 0 12px rgba(0,242,254,0.6);
     }
 
     .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 28px;
-      position: relative;
-      z-index: 2;
+      max-width: 1240px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2;
     }
 
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(5, 8, 17, 0.75);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-subtle);
+    section { padding: 96px 0; position: relative; }
+
+    /* ---------- Navigation ---------- */
+    .site-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(5, 8, 17, 0.55);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .site-nav.scrolled {
+      background: rgba(5, 8, 17, 0.85);
+      border-bottom-color: var(--border-subtle);
+      box-shadow: 0 10px 30px -15px rgba(0,0,0,0.8);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center; height: 76px;
+    }
+    .brand {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem;
+      letter-spacing: -0.02em; text-decoration: none; color: #fff;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .brand-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--neon-cyan);
+      box-shadow: 0 0 0 0 rgba(0,242,254,0.7); animation: ringPulse 2.4s infinite;
+    }
+    @keyframes ringPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(0,242,254,0.7); }
+      70%  { box-shadow: 0 0 0 10px rgba(0,242,254,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,242,254,0); }
     }
 
-    nav .container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 76px;
+    .nav-links { display: flex; gap: 30px; }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 600; color: var(--text-muted); text-decoration: none;
+      position: relative; padding: 6px 0; transition: color 0.25s ease;
     }
-
-    .brand-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #fff, var(--neon-cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-logo span {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--neon-cyan);
-      box-shadow: 0 0 12px var(--neon-cyan);
-    }
-
-    nav ul {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-    }
-
-    nav a {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: all 0.25s ease;
-      position: relative;
-      padding: 6px 0;
-    }
-
-    nav a:hover {
-      color: var(--text-white);
-    }
-
-    nav a::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 0;
-      height: 2px;
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px;
       background: linear-gradient(90deg, var(--neon-cyan), var(--radiant-purple));
-      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-      transform: translateX(-50%);
+      transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease-out);
       border-radius: 2px;
     }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
 
-    nav a:hover::after {
-      width: 100%;
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; border-radius: 12px; cursor: pointer;
+      background: var(--bg-surface); border: 1px solid var(--border-glow);
+      flex-direction: column; align-items: center; justify-content: center; gap: 5px;
     }
-
-    section {
-      padding: 84px 0;
+    .menu-toggle span {
+      display: block; width: 18px; height: 2px; background: #fff; border-radius: 2px;
+      transition: transform 0.3s var(--ease-out), opacity 0.2s;
     }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { transform: translateY(-7px) rotate(-45deg); }
 
+    /* ---------- Reveal system ---------- */
+    .js .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+      transition-delay: var(--d, 0ms);
+    }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Typography & shared bits ---------- */
     .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--neon-cyan);
-      background: rgba(0, 242, 254, 0.08);
-      border: 1px solid rgba(0, 242, 254, 0.25);
-      padding: 6px 18px;
-      border-radius: 100px;
-      backdrop-filter: blur(10px);
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--neon-cyan);
+      background: rgba(0, 242, 254, 0.08); border: 1px solid rgba(0, 242, 254, 0.25);
+      padding: 6px 16px; border-radius: 100px; backdrop-filter: blur(10px);
       margin-bottom: 18px;
     }
-
-    .badge-pill.live {
-      color: var(--emerald-glow);
-      background: rgba(0, 245, 160, 0.08);
-      border-color: rgba(0, 245, 160, 0.25);
-    }
-
-    .badge-pill.desktop {
-      color: var(--amber-gold);
-      background: rgba(255, 183, 3, 0.08);
-      border-color: rgba(255, 183, 3, 0.28);
-    }
+    .badge-pill.live { color: var(--emerald-glow); background: rgba(0,245,160,0.08); border-color: rgba(0,245,160,0.25); }
+    .badge-pill.desktop { color: var(--amber-gold); background: rgba(255,183,3,0.08); border-color: rgba(255,183,3,0.28); }
+    .badge-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 10px currentColor;
-      animation: pulse 2s infinite;
+      width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+      box-shadow: 0 0 10px currentColor; animation: pulse 2s infinite; flex-shrink: 0;
     }
-
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.7); }
     }
 
+    .section-head { margin-bottom: 8px; }
     .section-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      color: var(--text-white);
-      margin-bottom: 16px;
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-weight: 700; line-height: 1.12;
+      letter-spacing: -0.03em; color: #fff; margin-bottom: 16px;
     }
+    .section-subtitle { font-size: 1.1rem; color: var(--text-muted); max-width: 660px; }
 
     .gradient-text {
-      background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--electric-blue) 40%, var(--radiant-purple) 80%, var(--cyber-pink) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--electric-blue) 35%, var(--radiant-purple) 70%, var(--cyber-pink) 100%);
       background-size: 200% auto;
-      animation: gradientShift 6s linear infinite alternate;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 7s ease-in-out infinite alternate;
     }
-
     @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
+      0%   { background-position: 0% 50%; }
       100% { background-position: 100% 50%; }
     }
 
-    .section-subtitle {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      max-width: 660px;
-    }
-
-    .hero-wrapper {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 60px;
-      align-items: center;
-      padding-top: 30px;
-    }
-
-    .hero-content h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.04em;
-      color: #fff;
-      margin-bottom: 22px;
-    }
-
-    .hero-content p {
-      font-size: 1.15rem;
-      color: #a4b3ca;
-      max-width: 560px;
-      margin-bottom: 36px;
-    }
-
-    .stats-shelf {
-      display: flex;
-      gap: 36px;
-      margin-bottom: 40px;
-      flex-wrap: wrap;
-    }
-
-    .stat-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px 22px;
-      backdrop-filter: blur(10px);
-      min-width: 130px;
-    }
-
-    .stat-box strong {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      display: block;
-      color: #fff;
-      line-height: 1.1;
-    }
-
-    .stat-box strong.cyan { color: var(--neon-cyan); }
-    .stat-box strong.gold { color: var(--amber-gold); }
-
-    .stat-box span {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .btn-wrap {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
+    /* ---------- Buttons ---------- */
+    .btn-wrap { display: flex; gap: 16px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 34px;
-      border-radius: 100px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-      cursor: pointer;
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 32px; border-radius: 100px; font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; cursor: pointer; overflow: hidden; isolation: isolate;
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+      will-change: transform;
     }
+    .btn::after {
+      content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; z-index: -1;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: skewX(-20deg); transition: left 0.7s var(--ease-out);
+    }
+    .btn:hover::after { left: 130%; }
+    .btn-sm { padding: 10px 20px; font-size: 0.85rem; }
 
     .btn-gradient {
       background: linear-gradient(135deg, var(--neon-cyan), var(--electric-blue));
-      color: #050811;
-      box-shadow: 0 4px 25px rgba(0, 242, 254, 0.35);
-      border: none;
+      color: #050811; box-shadow: 0 4px 25px rgba(0, 242, 254, 0.35); border: none;
     }
-
-    .btn-gradient:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 10px 35px rgba(0, 242, 254, 0.5);
-    }
+    .btn-gradient:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 36px rgba(0, 242, 254, 0.5); }
 
     .btn-glass {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-glow);
-      color: var(--text-white);
-      backdrop-filter: blur(12px);
+      background: var(--bg-surface); border: 1px solid var(--border-glow); color: #fff;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     }
-
     .btn-glass:hover {
-      background: var(--bg-surface-hover);
-      border-color: var(--neon-cyan);
-      transform: translateY(-3px);
-      box-shadow: var(--glow-shadow);
+      background: var(--bg-surface-hover); border-color: var(--neon-cyan); color: #fff;
+      transform: translateY(-3px); box-shadow: var(--glow-shadow);
+    }
+    .btn:active { transform: translateY(0) scale(0.98); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding-top: 60px; padding-bottom: 110px; min-height: calc(100vh - 76px); display: flex; align-items: center; }
+    .hero-wrapper {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 64px; align-items: center; width: 100%;
+    }
+    .hero-content h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 5.4vw, 4.6rem); font-weight: 700; line-height: 1.05;
+      letter-spacing: -0.04em; color: #fff; margin-bottom: 22px;
+    }
+    .hero-focus {
+      font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--text-muted);
+      margin-bottom: 18px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .hero-focus .label { color: #fff; opacity: 0.7; }
+    .typed { color: var(--neon-cyan); font-weight: 500; }
+    .caret {
+      display: inline-block; width: 2px; height: 1.1em; background: var(--neon-cyan);
+      margin-left: 2px; animation: blink 1s steps(2, start) infinite; vertical-align: middle;
+    }
+    @keyframes blink { to { visibility: hidden; } }
+
+    .hero-lead {
+      font-size: 1.12rem; color: var(--text-body); max-width: 580px; margin-bottom: 36px;
     }
 
-    .hero-avatar-area {
-      display: flex;
-      justify-content: center;
-      perspective: 1000px;
+    .stats-shelf { display: flex; gap: 18px; margin-bottom: 40px; flex-wrap: wrap; }
+    .stat-box {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px 22px; min-width: 140px;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.3s ease, transform 0.3s var(--ease-out);
     }
+    .stat-box:hover { border-color: rgba(0,242,254,0.35); transform: translateY(-3px); }
+    .stat-box strong {
+      font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700;
+      display: block; color: #fff; line-height: 1.1; font-variant-numeric: tabular-nums;
+    }
+    .stat-box strong.cyan { color: var(--neon-cyan); }
+    .stat-box span {
+      font-size: 0.76rem; font-weight: 600; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative; display: flex; justify-content: center; align-items: center;
+      animation: floaty 7s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    .orbit {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      border: 1px dashed rgba(0,242,254,0.22);
+    }
+    .orbit-1 { width: 112%; aspect-ratio: 1; animation: spin 30s linear infinite; }
+    .orbit-2 {
+      width: 130%; aspect-ratio: 1; border-style: solid; border-color: rgba(155,81,224,0.14);
+      animation: spin 46s linear infinite reverse;
+    }
+    .orbit-2::after {
+      content: ''; position: absolute; top: 50%; left: -5px; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--cyber-pink); box-shadow: 0 0 14px var(--cyber-pink);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .avatar-card {
-      position: relative;
-      width: 100%;
-      max-width: 380px;
-      aspect-ratio: 1;
-      border-radius: var(--radius-xl);
+      position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; border-radius: var(--radius-xl);
       padding: 4px;
       background: linear-gradient(135deg, var(--neon-cyan), var(--radiant-purple), var(--cyber-pink));
-      box-shadow: 0 25px 60px -15px rgba(0, 242, 254, 0.25);
-      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 30px 70px -18px rgba(0, 242, 254, 0.35);
+      transition: transform 0.5s var(--ease-out);
+      transform-style: preserve-3d;
     }
-
     .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: calc(var(--radius-xl) - 3px);
-      overflow: hidden;
-      background: #090e1c;
-      position: relative;
+      width: 100%; height: 100%; border-radius: calc(var(--radius-xl) - 3px);
+      overflow: hidden; background: #090e1c; position: relative;
     }
-
-    .avatar-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease-out); }
+    .avatar-card:hover .avatar-inner img { transform: scale(1.05); }
+    .avatar-inner::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.12) 50%, transparent 65%);
+      transform: translateX(-100%); animation: sheen 6s ease-in-out infinite;
+    }
+    @keyframes sheen {
+      0%, 60% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
     }
 
     .geo-badge {
-      position: absolute;
-      bottom: -16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(9, 14, 28, 0.9);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-glow);
-      padding: 10px 24px;
-      border-radius: 100px;
-      font-size: 0.85rem;
-      color: var(--text-light);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
+      position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+      background: rgba(9,14,28,0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glow); padding: 10px 22px; border-radius: 100px;
+      font-size: 0.85rem; color: var(--text-light); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--neon-cyan);
     }
+    .geo-badge strong { color: #fff; }
 
-    .geo-badge strong {
-      color: #fff;
+    .float-chip {
+      position: absolute; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      padding: 8px 14px; border-radius: 12px; white-space: nowrap;
+      background: rgba(9,14,28,0.85); border: 1px solid var(--border-subtle);
+      color: var(--text-light); box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+      backdrop-filter: blur(10px); animation: floaty 6s ease-in-out infinite;
     }
+    .chip-a { top: 8%; left: -6%; color: var(--amber-gold); border-color: rgba(255,183,3,0.3); }
+    .chip-b { bottom: 22%; right: -8%; color: var(--emerald-glow); border-color: rgba(0,245,160,0.3); animation-delay: -3s; }
 
-    /* Large Desktop Workstation Showcase */
+    /* ---------- Desktop showcase ---------- */
     .desktop-showcase {
-      margin-top: 38px;
-      background: linear-gradient(135deg, rgba(13, 22, 46, 0.88), rgba(18, 28, 56, 0.72));
-      border: 1px solid rgba(0, 242, 254, 0.28);
-      border-radius: var(--radius-xl);
-      padding: 36px;
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      display: grid;
-      grid-template-columns: minmax(260px, 390px) 1fr;
-      gap: 36px;
-      align-items: center;
-      box-shadow: 0 24px 60px -18px rgba(0, 242, 254, 0.18);
+      margin-top: 44px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(13,22,46,0.9), rgba(18,28,56,0.7));
+      border: 1px solid rgba(0,242,254,0.25); border-radius: var(--radius-xl); padding: 40px;
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 44px; align-items: center;
+      box-shadow: 0 24px 60px -18px rgba(0,242,254,0.18);
+    }
+    .desktop-showcase::before {
+      content: ''; position: absolute; top: -40%; right: -10%; width: 420px; height: 420px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(155,81,224,0.18), transparent 70%); pointer-events: none;
     }
 
     .desktop-visual {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #070c18;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      aspect-ratio: 16 / 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 0 0 1px rgba(0, 242, 254, 0.12);
+      position: relative; border-radius: 18px; overflow: hidden; background: #070c18;
+      border: 1px solid rgba(255,255,255,0.12); aspect-ratio: 16 / 11;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 20px 50px -20px rgba(0,242,254,0.35);
+      transition: transform 0.5s var(--ease-out);
+      transform-style: preserve-3d;
     }
-
-    .desktop-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .desktop-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .scanline {
+      position: absolute; left: 0; right: 0; height: 90px; top: -100px; pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(0,242,254,0.12), transparent);
+      animation: scan 4.5s linear infinite;
     }
-
+    @keyframes scan { to { top: 110%; } }
     .desktop-platform-bar {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(5, 8, 17, 0.82);
-      border: 1px solid rgba(0, 242, 254, 0.3);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--neon-cyan);
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(5,8,17,0.85); border: 1px solid rgba(0,242,254,0.3);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--neon-cyan);
       backdrop-filter: blur(8px);
     }
 
-    .desktop-details h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.15;
-      margin-bottom: 6px;
-    }
-
     .desktop-meta-line {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      color: var(--neon-cyan);
-      margin-bottom: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 14px;
+      letter-spacing: 0.02em;
     }
-
-    .desktop-details p {
-      font-size: 1rem;
-      color: #b4c3d8;
-      margin-bottom: 20px;
-      max-width: 680px;
+    .desktop-details h3 {
+      font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.7rem, 2.8vw, 2.3rem); font-weight: 700;
+      color: #fff; line-height: 1.15; margin-bottom: 14px;
     }
+    .desktop-details p { font-size: 1rem; color: #b4c3d8; margin-bottom: 22px; max-width: 640px; }
 
-    .desktop-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-
+    .desktop-specs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
     .spec-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--text-light);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 14px;
-      border-radius: 100px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--text-light);
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle);
+      padding: 6px 14px; border-radius: 100px; transition: border-color 0.3s, color 0.3s;
     }
+    .spec-pill:hover { border-color: rgba(0,242,254,0.5); color: var(--neon-cyan); }
 
-    .desktop-actions {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
+    .desktop-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .file-caption { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); }
+
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 26px;
     }
-
-    .file-caption {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .feature {
+      --mx: 50%; --my: 50%;
+      position: relative; overflow: hidden; padding: 26px; border-radius: var(--radius-md);
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      transition: border-color 0.35s ease, transform 0.35s var(--ease-out);
     }
+    .feature::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+      background: radial-gradient(260px circle at var(--mx) var(--my), rgba(0,242,254,0.12), transparent 60%);
+    }
+    .feature:hover { border-color: rgba(0,242,254,0.35); transform: translateY(-4px); }
+    .feature:hover::before { opacity: 1; }
+    .feature-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--amber-gold);
+      letter-spacing: 0.08em; display: block; margin-bottom: 10px;
+    }
+    .feature h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; color: #fff; margin-bottom: 8px; }
+    .feature p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.55; }
 
+    /* ---------- Android apps ---------- */
     .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 30px;
-      margin-top: 38px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 26px; margin-top: 44px;
     }
-
     .app-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      padding: 28px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+      --mx: 50%; --my: 50%;
+      position: relative; overflow: hidden; isolation: isolate;
+      background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl);
+      padding: 28px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-out);
     }
-
+    .app-card::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+      background: radial-gradient(340px circle at var(--mx) var(--my), rgba(0,242,254,0.14), transparent 60%);
+      transition: opacity 0.4s ease;
+    }
     .app-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(0, 242, 254, 0.4);
-      box-shadow: 0 16px 45px -10px rgba(0, 242, 254, 0.2);
+      transform: translateY(-6px); border-color: rgba(0,242,254,0.4);
+      box-shadow: 0 18px 46px -12px rgba(0,242,254,0.22);
     }
-
-    .app-card-header {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
+    .app-card:hover::before { opacity: 1; }
+    .app-card-header { display: flex; gap: 18px; align-items: center; margin-bottom: 16px; }
     .app-icon {
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      object-fit: cover;
-      background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      flex-shrink: 0;
+      width: 62px; height: 62px; border-radius: 18px; object-fit: cover; background: #0f172a;
+      border: 1px solid rgba(255,255,255,0.12); flex-shrink: 0;
+      transition: transform 0.45s var(--ease-out);
     }
-
+    .app-card:hover .app-icon { transform: rotate(-6deg) scale(1.06); }
     .app-info h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 2px;
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 2px;
     }
-
-    .app-info .app-pkg {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      word-break: break-all;
+    .app-pkg {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); word-break: break-all;
     }
-
     .category-chip {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      padding: 4px 12px;
-      border-radius: 6px;
-      margin-bottom: 14px;
-      width: fit-content;
+      display: inline-block; font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.07em; padding: 4px 12px; border-radius: 6px; margin-bottom: 14px; width: fit-content;
     }
+    .chip-eng    { background: rgba(0,242,254,0.1);  color: var(--neon-cyan);   border: 1px solid rgba(0,242,254,0.25); }
+    .chip-islamic{ background: rgba(0,245,160,0.1);  color: var(--emerald-glow); border: 1px solid rgba(0,245,160,0.25); }
+    .chip-game   { background: rgba(255,42,133,0.1); color: var(--cyber-pink);  border: 1px solid rgba(255,42,133,0.25); }
+    .chip-tool   { background: rgba(255,183,3,0.1);  color: var(--amber-gold);  border: 1px solid rgba(255,183,3,0.25); }
 
-    .chip-eng {
-      background: rgba(0, 242, 254, 0.1);
-      color: var(--neon-cyan);
-      border: 1px solid rgba(0, 242, 254, 0.25);
-    }
-
-    .chip-islamic {
-      background: rgba(0, 245, 160, 0.1);
-      color: var(--emerald-glow);
-      border: 1px solid rgba(0, 245, 160, 0.25);
-    }
-
-    .chip-game {
-      background: rgba(255, 42, 133, 0.1);
-      color: var(--cyber-pink);
-      border: 1px solid rgba(255, 42, 133, 0.25);
-    }
-
-    .chip-tool {
-      background: rgba(255, 183, 3, 0.1);
-      color: var(--amber-gold);
-      border: 1px solid rgba(255, 183, 3, 0.25);
-    }
-
-    .app-desc {
-      font-size: 0.92rem;
-      color: #9cb0c9;
-      margin-bottom: 24px;
-      line-height: 1.55;
-      flex-grow: 1;
-    }
-
+    .app-desc { font-size: 0.92rem; color: #9cb0c9; margin-bottom: 24px; line-height: 1.55; flex-grow: 1; }
     .app-card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-subtle);
-      gap: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 18px; border-top: 1px solid var(--border-subtle); gap: 12px;
     }
-
-    .store-stats {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .store-stats .star {
-      color: var(--amber-gold);
-      font-weight: 700;
-    }
-
+    .store-stats { display: flex; align-items: center; gap: 14px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+    .store-stats .star { color: var(--amber-gold); font-weight: 700; }
     .btn-store {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--neon-cyan);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.2s ease;
-      white-space: nowrap;
+      font-size: 0.85rem; font-weight: 700; color: var(--neon-cyan); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; transition: all 0.25s ease;
     }
+    .btn-store:hover { color: #fff; text-shadow: 0 0 12px var(--neon-cyan); transform: translateX(3px); }
 
-    .btn-store:hover {
-      color: #fff;
-      text-shadow: 0 0 10px var(--neon-cyan);
-      transform: translateX(2px);
+    .app-skel {
+      height: 270px; border-radius: var(--radius-xl); border: 1px solid var(--border-subtle);
+      background: linear-gradient(100deg, rgba(255,255,255,0.03) 30%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 70%);
+      background-size: 200% 100%; animation: shimmer 1.6s linear infinite;
     }
+    @keyframes shimmer { to { background-position: -200% 0; } }
 
+    /* ---------- About ---------- */
     .skills-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      align-items: start;
-      margin-top: 30px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 36px;
     }
-
-    .about-bio p {
-      font-size: 1.08rem;
-      color: #a4b3ca;
-      margin-bottom: 20px;
-    }
-
-    .about-bio strong {
-      color: #fff;
-    }
-
-    .skills-deck {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
+    .about-bio p { font-size: 1.07rem; color: var(--text-body); margin-bottom: 20px; }
+    .about-bio strong { color: #fff; }
+    .skills-deck { display: flex; flex-direction: column; gap: 18px; }
     .skill-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      transition: border-color 0.3s;
+      background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 22px; transition: border-color 0.35s, transform 0.35s var(--ease-out);
     }
-
-    .skill-card:hover {
-      border-color: rgba(0, 242, 254, 0.3);
-    }
-
+    .skill-card:hover { border-color: rgba(0,242,254,0.3); transform: translateX(6px); }
     .skill-card h4 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--neon-cyan);
-      margin-bottom: 12px;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--neon-cyan); margin-bottom: 14px;
     }
-
-    .tag-cluster {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .tag-cluster { display: flex; flex-wrap: wrap; gap: 8px; }
     .tag {
-      font-size: 0.82rem;
-      padding: 6px 14px;
-      border-radius: 100px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-light);
+      font-size: 0.82rem; padding: 6px 14px; border-radius: 100px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); color: var(--text-light);
+      transition: all 0.25s ease;
     }
+    .tag:hover { background: rgba(0,242,254,0.1); border-color: rgba(0,242,254,0.35); color: #fff; transform: translateY(-2px); }
 
-    .timeline {
-      position: relative;
-      border-left: 2px solid rgba(0, 242, 254, 0.25);
-      margin-top: 40px;
-      padding-left: 36px;
+    /* ---------- Journey / timeline ---------- */
+    .timeline { position: relative; margin-top: 48px; padding-left: 40px; max-width: 860px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: rgba(0,242,254,0.14);
     }
-
-    .tl-node {
-      position: relative;
-      margin-bottom: 44px;
+    .tl-fill {
+      position: absolute; left: 0; top: 0; width: 2px; height: 100%;
+      background: linear-gradient(180deg, var(--neon-cyan), var(--radiant-purple), var(--cyber-pink));
+      box-shadow: 0 0 12px rgba(0,242,254,0.6);
+      transform-origin: top; transform: scaleY(var(--p, 0));
     }
-
-    .tl-node:last-child {
-      margin-bottom: 0;
-    }
-
+    .tl-node { position: relative; margin-bottom: 46px; }
+    .tl-node:last-child { margin-bottom: 0; }
     .tl-node::before {
-      content: '';
-      position: absolute;
-      left: -43px;
-      top: 4px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--bg-dark);
-      border: 3px solid var(--neon-cyan);
-      box-shadow: 0 0 14px var(--neon-cyan);
+      content: ''; position: absolute; left: -46px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg-dark); border: 3px solid var(--neon-cyan); box-shadow: 0 0 14px var(--neon-cyan);
+      transition: background 0.4s ease, transform 0.4s var(--ease-out);
     }
-
+    .tl-node.in::before { background: var(--neon-cyan); transform: scale(1.15); }
     .tl-era {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--neon-cyan);
-      text-transform: uppercase;
-      margin-bottom: 4px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700;
+      color: var(--neon-cyan); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;
     }
+    .tl-heading { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .tl-text { color: var(--text-muted); font-size: 0.96rem; max-width: 620px; }
 
-    .tl-heading {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-
-    .tl-text {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 600px;
-    }
-
+    /* ---------- Contact ---------- */
     .contact-card {
-      background: linear-gradient(135deg, rgba(13, 20, 38, 0.8), rgba(22, 34, 64, 0.6));
-      border: 1px solid var(--border-glow);
-      border-radius: var(--radius-xl);
-      padding: 70px 40px;
-      text-align: center;
-      position: relative;
-      box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
-      overflow: hidden;
+      position: relative; overflow: hidden; text-align: center; padding: 76px 40px; border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(13,20,38,0.85), rgba(22,34,64,0.6));
+      border: 1px solid var(--border-glow); box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
     }
-
     .contact-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 400px;
-      height: 200px;
-      background: radial-gradient(circle, rgba(0, 242, 254, 0.15), transparent 70%);
-      pointer-events: none;
+      content: ''; position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+      width: 640px; height: 320px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(0,242,254,0.18), rgba(155,81,224,0.08) 50%, transparent 70%);
+      animation: breathe 6s ease-in-out infinite;
     }
-
+    @keyframes breathe {
+      0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+    }
+    .contact-card > * { position: relative; }
     .contact-card h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 3.8vw, 3rem);
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 14px;
+      font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 700;
+      color: #fff; margin-bottom: 14px;
     }
+    .contact-card p { color: var(--text-body); max-width: 560px; margin: 0 auto 36px; font-size: 1.05rem; }
 
-    .contact-card p {
-      color: #a4b3ca;
-      max-width: 540px;
-      margin: 0 auto 36px;
-      font-size: 1.05rem;
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--border-subtle); padding: 44px 0; text-align: center; font-size: 0.88rem; color: var(--text-muted); }
+    .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 16px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-light); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--neon-cyan); }
+
+    .to-top {
+      position: fixed; right: 24px; bottom: 24px; z-index: 150; width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;
+      background: rgba(9,14,28,0.9); border: 1px solid var(--border-glow); color: var(--neon-cyan);
+      box-shadow: var(--glow-shadow); backdrop-filter: blur(10px);
+      opacity: 0; transform: translateY(16px); pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-out);
     }
+    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+    .to-top:hover { transform: translateY(-3px); }
 
-    footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 40px 0;
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--text-muted);
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1000px) {
+      .hero-wrapper, .skills-layout, .desktop-showcase { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding-top: 40px; }
+      .hero-content, .hero-content p { text-align: center; }
+      .hero-lead { margin-left: auto; margin-right: auto; }
+      .hero-focus, .stats-shelf, .btn-wrap, .desktop-specs, .desktop-actions { justify-content: center; }
+      .badge-row { justify-content: center; }
+      .section-head { text-align: center; }
+      .section-subtitle { margin: 0 auto; }
+      .hero-visual { order: -1; margin-bottom: 20px; }
+      .desktop-details { text-align: center; }
+      .desktop-details p { margin-left: auto; margin-right: auto; }
+      .desktop-visual { max-width: 520px; margin: 0 auto; width: 100%; }
+      .chip-a { left: 0; } .chip-b { right: 0; }
+      .timeline { margin-left: auto; margin-right: auto; }
     }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 30px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--text-light);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover {
-      color: var(--neon-cyan);
-    }
-
-    @media (max-width: 960px) {
-      .hero-wrapper, .skills-layout, .desktop-showcase {
-        grid-template-columns: 1fr;
-        text-align: center;
+    @media (max-width: 880px) {
+      .nav-links {
+        position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: rgba(5,8,17,0.97); backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border-subtle); padding: 8px 28px 18px;
+        transform: translateY(-12px); opacity: 0; pointer-events: none;
+        transition: transform 0.35s var(--ease-out), opacity 0.3s ease;
       }
-      .desktop-details p, .hero-content p, .about-bio p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-      .stats-shelf, .btn-wrap, .desktop-specs, .desktop-actions {
-        justify-content: center;
-      }
-      .hero-avatar-area {
-        order: -1;
-        margin-bottom: 20px;
-      }
-      nav ul {
-        display: none;
-      }
+      .nav-links.open { transform: none; opacity: 1; pointer-events: auto; }
+      .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--border-subtle); }
+      .nav-links a::after { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .site-nav { position: sticky; }
     }
-
     @media (max-width: 600px) {
-      .apps-grid {
-        grid-template-columns: 1fr;
+      .container { padding: 0 20px; }
+      section { padding: 72px 0; }
+      .nav-actions .btn { display: none; }
+      .apps-grid { grid-template-columns: 1fr; }
+      .desktop-showcase { padding: 22px; }
+      .contact-card { padding: 50px 22px; }
+      .stat-box { min-width: 0; flex: 1 1 110px; }
+      .float-chip { display: none; }
+      .geo-badge { font-size: 0.78rem; }
+      .cursor-glow { display: none; }
+    }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important; scroll-behavior: auto !important;
       }
-      .desktop-showcase {
-        padding: 22px;
-      }
-      .contact-card {
-        padding: 45px 20px;
-      }
-      .cursor-spotlight {
-        display: none;
-      }
+      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
 
-  <div class="cursor-spotlight" id="cursorSpotlight"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
 
-  <div class="aurora-bg">
+  <div class="aurora-bg" aria-hidden="true">
     <div class="aurora-grid"></div>
     <div class="aurora-blob blob-1"></div>
     <div class="aurora-blob blob-2"></div>
     <div class="aurora-blob blob-3"></div>
   </div>
 
-  <nav>
-    <div class="container">
-      <div class="brand-logo">
-        <span></span> Abdus Salam
+  <header class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand"><span class="brand-dot"></span>Abdus Salam</a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#desktop-app">Desktop CAM</a>
+        <a href="#apps">Android Apps</a>
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-gradient btn-sm">Let's Talk</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
       </div>
-      <ul>
-        <li><a href="#desktop-app">Desktop CAM</a></li>
-        <li><a href="#apps">Android Apps</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#journey">Journey</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
     </div>
-  </nav>
+  </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero" id="top">
-      <div class="container">
-        <div class="hero-wrapper">
-          <div class="hero-content">
-            <div class="badge-pill">
-              <span class="pulse-dot"></span> Mechanical Engineer & Android Architect
-            </div>
-            <h1>Precision Engineering,<br /><span class="gradient-text">Shipped as Apps.</span></h1>
-            <p>
-              I build Windows CNC CAM suites, industrial machining calculators, Islamic utilities, and real-time multiplayer systems end-to-end. Transforming workshop-floor math into high-performance software.
-            </p>
-            
-            <div class="stats-shelf">
-              <div class="stat-box">
-                <strong id="statApps">—</strong>
-                <span>Android Apps</span>
-              </div>
-              <div class="stat-box">
-                <strong class="cyan">1</strong>
-                <span>Windows Desktop CAM</span>
-              </div>
-              <div class="stat-box">
-                <strong class="cyan">10+</strong>
-                <span>Years CNC Exp</span>
-              </div>
-            </div>
+      <div class="container hero-wrapper">
+        <div class="hero-content">
+          <div class="badge-pill reveal">
+            <span class="pulse-dot"></span> Mechanical Engineer &amp; Android Architect
+          </div>
 
-            <div class="btn-wrap">
-              <a href="#desktop-app" class="btn btn-gradient">Download Desktop CAM</a>
-              <a href="#apps" class="btn btn-glass">Explore Android Apps</a>
-              <a href="#contact" class="btn btn-glass">Get in Touch</a>
+          <h1 class="reveal" style="--d: 80ms">Precision Engineering,<br /><span class="gradient-text">Shipped as Apps.</span></h1>
+
+          <p class="hero-focus reveal" style="--d: 160ms">
+            <span class="label">Currently building:</span>
+            <span class="typed" id="typed">CNC metal spinning CAM</span><span class="caret"></span>
+          </p>
+
+          <p class="hero-lead reveal" style="--d: 220ms">
+            I build Windows CNC CAM suites, industrial machining calculators, Islamic utilities, and real-time multiplayer systems end-to-end. Transforming workshop-floor math into high-performance software.
+          </p>
+
+          <div class="stats-shelf reveal" style="--d: 280ms">
+            <div class="stat-box">
+              <strong><span id="statApps" data-count="0">0</span></strong>
+              <span>Android Apps</span>
+            </div>
+            <div class="stat-box">
+              <strong class="cyan" data-count="1">0</strong>
+              <span>Windows Desktop CAM</span>
+            </div>
+            <div class="stat-box">
+              <strong class="cyan"><span data-count="10">0</span>+</strong>
+              <span>Years CNC Exp</span>
             </div>
           </div>
 
-          <div class="hero-avatar-area">
-            <div class="avatar-card" id="avatarCard">
-              <div class="avatar-inner">
-                <img src="ab_android_developer_512.png" alt="Abdus Salam" />
-              </div>
-              <div class="geo-badge">
-                <span class="pulse-dot" style="color: var(--neon-cyan)"></span>
-                <strong>Maidan Dir Lower,</strong> Pakistan
-              </div>
+          <div class="btn-wrap reveal" style="--d: 340ms">
+            <a href="#desktop-app" class="btn btn-gradient">Download Desktop CAM</a>
+            <a href="#apps" class="btn btn-glass">Explore Android Apps</a>
+            <a href="#contact" class="btn btn-glass">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" style="--d: 120ms">
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
+
+          <div class="avatar-card tilt" id="avatarCard">
+            <div class="avatar-inner">
+              <img src="ab_android_developer_512.png" alt="Abdus Salam" />
             </div>
           </div>
+
+          <div class="geo-badge">
+            <span class="pulse-dot"></span>
+            <strong>Maidan Dir Lower,</strong> Pakistan
+          </div>
+
+          <div class="float-chip chip-a">● 10+ yrs CNC machining</div>
+          <div class="float-chip chip-b">◆ Offline-first apps</div>
         </div>
       </div>
     </section>
 
-    <!-- Dedicated Large Desktop Software Showcase -->
-    <section id="desktop-app" style="padding-top: 20px;">
+    <!-- DESKTOP SOFTWARE -->
+    <section id="desktop-app">
       <div class="container">
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
-          <div class="badge-pill desktop">
-            <span class="pulse-dot"></span> Windows Desktop Workstation Suite
+        <div class="section-head reveal">
+          <div class="badge-row" style="margin-bottom: 14px;">
+            <div class="badge-pill desktop"><span class="pulse-dot"></span> Windows Desktop Workstation Suite</div>
+            <div class="badge-pill live">v1.1.1 Released</div>
           </div>
-          <div class="badge-pill live">v1.1.1 Released</div>
+          <h2 class="section-title">Desktop <span class="gradient-text">Software</span></h2>
+          <p class="section-subtitle">Standalone Windows desktop engineering software built for CNC metal spinning workstations.</p>
         </div>
-        <h2 class="section-title">Desktop <span class="gradient-text">Software</span></h2>
-        <p class="section-subtitle">Standalone Windows desktop engineering software built for CNC metal spinning workstations.</p>
 
-        <div class="desktop-showcase">
-          <div class="desktop-visual">
+        <div class="desktop-showcase reveal">
+          <div class="desktop-visual tilt" id="desktopVisual">
             <span class="desktop-platform-bar">🖥 WIN64 · .NET 4.8</span>
-            <img src="SMART%20SPIN%20LOGO.jpg" alt="SmartSpinCAM Pro Desktop Logo" />
+            <img src="SMART%20SPIN%20LOGO.jpg" alt="SmartSpinCAM Pro logo" />
+            <div class="scanline"></div>
           </div>
 
           <div class="desktop-details">
@@ -1034,36 +786,72 @@
             </div>
           </div>
         </div>
+
+        <div class="feature-grid">
+          <div class="feature spot reveal">
+            <span class="feature-num">01 — SOLVER</span>
+            <h4>3-Zone Mandrel Decomposition</h4>
+            <p>Splits any mandrel profile into nose, shoulder and conical zones with continuity validation.</p>
+          </div>
+          <div class="feature spot reveal" style="--d: 90ms">
+            <span class="feature-num">02 — PHYSICS</span>
+            <h4>Forming Physics Engine</h4>
+            <p>Forming forces, spindle power, LDR limits, wall-thinning prediction and springback compensation.</p>
+          </div>
+          <div class="feature spot reveal" style="--d: 180ms">
+            <span class="feature-num">03 — SCHEDULE</span>
+            <h4>Multi-Pass Scheduling</h4>
+            <p>Roughing, finishing and springback passes with material-specific bite limits and anneal gates.</p>
+          </div>
+          <div class="feature spot reveal" style="--d: 270ms">
+            <span class="feature-num">04 — METALLURGY</span>
+            <h4>40+ Alloy Database</h4>
+            <p>Flow stress, strain hardening, LDR and thermal rules for stainless, nickel, aluminium and titanium grades.</p>
+          </div>
+          <div class="feature spot reveal" style="--d: 360ms">
+            <span class="feature-num">05 — SIMULATION</span>
+            <h4>2D &amp; 3D Forming Simulation</h4>
+            <p>Pass-by-pass playback with wrinkle and crack risk overlays, plus a live machine readout.</p>
+          </div>
+          <div class="feature spot reveal" style="--d: 450ms">
+            <span class="feature-num">06 — POST</span>
+            <h4>Multi-Controller G-Code</h4>
+            <p>Post-processors for Siemens Sinumerik 828D, Fanuc, Haas, Mitsubishi, Heidenhain and Fagor.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Android Applications Grid -->
+    <!-- ANDROID APPS -->
     <section id="apps">
       <div class="container">
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
-          <div class="badge-pill">Google Play Portfolio</div>
-          <div class="badge-pill live">
-            <span class="pulse-dot"></span> <span id="liveSyncText">Play Store Synced</span>
+        <div class="section-head reveal">
+          <div class="badge-row" style="margin-bottom: 14px;">
+            <div class="badge-pill">Google Play Portfolio</div>
+            <div class="badge-pill live"><span class="pulse-dot"></span> <span id="liveSyncText">Play Store Synced</span></div>
           </div>
+          <h2 class="section-title">Android <span class="gradient-text">Applications</span></h2>
+          <p class="section-subtitle">Real-time statistics &amp; download volumes pulled directly from the public Google Play Store catalog.</p>
         </div>
-        <h2 class="section-title">Android <span class="gradient-text">Applications</span></h2>
-        <p class="section-subtitle">Real-time statistics &amp; download volumes pulled directly from the public Google Play Store catalog.</p>
 
         <div class="apps-grid" id="appsGrid">
-          <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
-            Connecting to Google Play registry...
-          </div>
+          <div class="app-skel"></div>
+          <div class="app-skel"></div>
+          <div class="app-skel"></div>
         </div>
       </div>
     </section>
 
+    <!-- ABOUT -->
     <section id="about">
       <div class="container">
-        <div class="badge-pill">Background</div>
-        <h2 class="section-title">Engineer First, <span class="gradient-text">Developer by Demand.</span></h2>
-        
+        <div class="section-head reveal">
+          <div class="badge-pill">Background</div>
+          <h2 class="section-title">Engineer First, <span class="gradient-text">Developer by Demand.</span></h2>
+        </div>
+
         <div class="skills-layout">
-          <div class="about-bio">
+          <div class="about-bio reveal">
             <p>
               With over a decade of hands-on expertise operating and programming <strong>industrial CNC machines</strong>—including CNC Lathes, Milling Centers, and Siemens Sinumerik 828D systems—I know the exact friction between shop-floor execution and desktop software.
             </p>
@@ -1073,7 +861,7 @@
           </div>
 
           <div class="skills-deck">
-            <div class="skill-card">
+            <div class="skill-card reveal">
               <h4>Industrial CNC Engineering</h4>
               <div class="tag-cluster">
                 <span class="tag">CNC Turning</span>
@@ -1085,7 +873,7 @@
               </div>
             </div>
 
-            <div class="skill-card">
+            <div class="skill-card reveal" style="--d: 100ms">
               <h4>Modern Android &amp; Desktop Core</h4>
               <div class="tag-cluster">
                 <span class="tag">Kotlin</span>
@@ -1097,7 +885,7 @@
               </div>
             </div>
 
-            <div class="skill-card">
+            <div class="skill-card reveal" style="--d: 200ms">
               <h4>Architecture &amp; Design</h4>
               <div class="tag-cluster">
                 <span class="tag">Glassmorphism UI</span>
@@ -1111,31 +899,36 @@
       </div>
     </section>
 
+    <!-- JOURNEY -->
     <section id="journey">
       <div class="container">
-        <div class="badge-pill">Milestones</div>
-        <h2 class="section-title">From the Shop Floor to <span class="gradient-text">Global Devices.</span></h2>
-        
-        <div class="timeline">
-          <div class="tl-node">
+        <div class="section-head reveal">
+          <div class="badge-pill">Milestones</div>
+          <h2 class="section-title">From the Shop Floor to <span class="gradient-text">Global Devices.</span></h2>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="tl-fill"></div>
+
+          <div class="tl-node reveal">
             <div class="tl-era">Engineering Foundation</div>
             <div class="tl-heading">10+ Years Precision Machining</div>
             <div class="tl-text">Extensive industrial experience with tool geometries, feeds, speeds, cutting mechanics, and CNC systems.</div>
           </div>
 
-          <div class="tl-node">
+          <div class="tl-node reveal">
             <div class="tl-era">Machinist &amp; CAM Suite</div>
             <div class="tl-heading">SmartSpinCAM Pro, SmartTurn, SmartMill &amp; Machinist Nexus</div>
             <div class="tl-text">High-accuracy calculation and CAM engines trusted by CNC operators for metal spinning toolpaths, G-code generation, tool wear optimization, and cycle times.</div>
           </div>
 
-          <div class="tl-node">
+          <div class="tl-node reveal">
             <div class="tl-era">Spiritual Utilities</div>
             <div class="tl-heading">Deenly &amp; Al-Fajar</div>
             <div class="tl-text">Clean, ad-free Islamic platforms featuring prayer algorithms, Hadith repositories, and background audio streaming.</div>
           </div>
 
-          <div class="tl-node">
+          <div class="tl-node reveal">
             <div class="tl-era">Realtime Systems</div>
             <div class="tl-heading">LudoMaster Multiplayer</div>
             <div class="tl-text">Synchronized game architecture supporting low-latency private rooms and global leaderboard state persistence.</div>
@@ -1144,9 +937,10 @@
       </div>
     </section>
 
+    <!-- CONTACT -->
     <section id="contact">
       <div class="container">
-        <div class="contact-card">
+        <div class="contact-card reveal">
           <h2>Let's Engineer Something <span class="gradient-text">Exceptional.</span></h2>
           <p>Available for technical collaborations, specialized Windows &amp; native Android software, and industrial process automation.</p>
           <div class="btn-wrap" style="justify-content: center;">
@@ -1170,79 +964,242 @@
     </div>
   </footer>
 
+  <a href="#top" class="to-top" id="toTop" aria-label="Back to top">↑</a>
+
   <script>
-    const FALLBACK_DATA = {
-      "updated_at": null,
-      "apps": [
-        { id: "com.machinist.toolbox", name: "Machinist Nexus", tag: "Engineering Tools", description: "AI-assisted machining calculators — milling, turning, threads, gears — with an offline Mach-AI assistant.", icon: "https://play-lh.googleusercontent.com/WU0P8_wKhSW8t03o3wGBScu3WRSP1BvbZmRZ6OJHbDZKyF275kqxs5C-XqJ42C7xLClULB2LUzj6pPjS-Zwmxbg=s256", installs: "100+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.machinist.toolbox" },
-        { id: "com.turningcalculator.pro", name: "SmartTurn", tag: "Engineering Tools", description: "CNC turning calculator — cutting speed, feed rate, MRR, and tool life across 25+ materials.", icon: "https://play-lh.googleusercontent.com/TGcV0eSSEkty8V4JWuju4AIdXSZ4j0AXwWzwmm77D8kLNxNBPXr49NQhzkCdMNGrE3xUzybOLZUZK7ezoVZX6Q=s256", installs: "100+", score: 5.0, ratings: 7, url: "https://play.google.com/store/apps/details?id=com.turningcalculator.pro" },
-        { id: "com.cncmilling.calculator", name: "SmartMill", tag: "Engineering Tools", description: "CNC milling calculator with physical-accuracy engine, offline machine library, and PDF reports.", icon: "https://play-lh.googleusercontent.com/YLth2dlS03McruSAjK5SilcJqNhs0G72hrjQZuhNC3n5FRsDxdr6lenXzzn-JJpSL-Bg0Cnc-yI-JQdhaDt9Hg=s256", installs: "100+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.cncmilling.calculator" },
-        { id: "com.metalspinning.calculator", name: "Smart Spin", tag: "Engineering Tools", description: "Precision analysis for CNC metal spinning, tooling profiles, and forming forces.", icon: "https://play-lh.googleusercontent.com/sSi-k7LFO7PsFKIDGTUT7Ob7ZjxxqetvONJB9HlxUC4gLUfrdycSOJ4Fn0tkWyi59MC9p6Uay8Cc-mLipzc4BQ=s256", installs: "10+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.metalspinning.calculator" },
-        { id: "com.ramzan.prayer.hadees", name: "Deenly", tag: "Islamic Lifestyle", description: "Prayer times, smart Azan alarms, Hadith library, Tilawat, and a 3D Qibla compass.", icon: "https://play-lh.googleusercontent.com/7G4JkHMQbROL6eYmu0JzwU6Hgn-XidPq19PWLAX1JKYmtcwqS5eySVjaxcvUG02xbvaJ8ZyB__ktDalTeklE-A=s256", installs: "100+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.ramzan.prayer.hadees" },
-        { id: "com.al.alishaat", name: "Al-Fajar", tag: "Islamic Audio Library", description: "Free, ad-free audio library of Tafseer, Dars-e-Hadith, Bayanat, and Tilawat with offline downloads.", icon: "https://play-lh.googleusercontent.com/yvnWiqA8FUJdkPYzUTYQMMhZY3nEjlLF8s1UnEZersHNb_Q-A1__mXqIuEFatx8EvNxXm3mDTDDkRlHXJM4VE8g=s256", installs: "50+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.al.alishaat" },
-        { id: "com.ludomaster.pk", name: "LudoMaster", tag: "Game", description: "Real-time multiplayer Ludo with private rooms, global leaderboard, and glass-morphic UI.", icon: "https://play-lh.googleusercontent.com/3IIXri1UggJlQ44xIyF5ZqLNkEks1UFpG_Wod_awlURE5-qchn3Us1Lu3feFm54JFh9BIwlJ4VM4b2zR6Jih2vs=s256", installs: "1,000+", score: 4.0, ratings: 10, url: "https://play.google.com/store/apps/details?id=com.ludomaster.pk" },
-        { id: "com.pdfviewer.pk", name: "PDF Viewer", tag: "Utility", description: "Fast, lightweight PDF viewer with offline reading, smooth zoom, and easy file management.", icon: "https://play-lh.googleusercontent.com/aLMot4kWBE60lR85cABGuDxfbpDfwbrzE6onKZ0GqS80IcrtxrQPWS0-g9BTNIIs0FMVdTvw8_6-eicwPmcPLcg=s256", installs: "50+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.pdfviewer.pk" }
-      ]
-    };
+    (function () {
+      const root = document.documentElement;
+      root.classList.add('js');
 
-    function getTagClass(tag) {
-      if (tag.includes('Engineering')) return 'chip-eng';
-      if (tag.includes('Islamic')) return 'chip-islamic';
-      if (tag.includes('Utility') || tag.includes('Tool')) return 'chip-tool';
-      return 'chip-game';
-    }
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    function renderAppCards(data) {
-      const grid = document.getElementById('appsGrid');
-      grid.innerHTML = '';
+      /* ---------- Fallback app data ---------- */
+      const FALLBACK_DATA = {
+        updated_at: null,
+        apps: [
+          { id: "com.machinist.toolbox", name: "Machinist Nexus", tag: "Engineering Tools", description: "AI-assisted machining calculators — milling, turning, threads, gears — with an offline Mach-AI assistant.", icon: "https://play-lh.googleusercontent.com/WU0P8_wKhSW8t03o3wGBScu3WRSP1BvbZmRZ6OJHbDZKyF275kqxs5C-XqJ42C7xLClULB2LUzj6pPjS-Zwmxbg=s256", installs: "100+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.machinist.toolbox" },
+          { id: "com.turningcalculator.pro", name: "SmartTurn", tag: "Engineering Tools", description: "CNC turning calculator — cutting speed, feed rate, MRR, and tool life across 25+ materials.", icon: "https://play-lh.googleusercontent.com/TGcV0eSSEkty8V4JWuju4AIdXSZ4j0AXwWzwmm77D8kLNxNBPXr49NQhzkCdMNGrE3xUzybOLZUZK7ezoVZX6Q=s256", installs: "100+", score: 5.0, ratings: 7, url: "https://play.google.com/store/apps/details?id=com.turningcalculator.pro" },
+          { id: "com.cncmilling.calculator", name: "SmartMill", tag: "Engineering Tools", description: "CNC milling calculator with physical-accuracy engine, offline machine library, and PDF reports.", icon: "https://play-lh.googleusercontent.com/YLth2dlS03McruSAjK5SilcJqNhs0G72hrjQZuhNC3n5FRsDxdr6lenXzzn-JJpSL-Bg0Cnc-yI-JQdhaDt9Hg=s256", installs: "100+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.cncmilling.calculator" },
+          { id: "com.metalspinning.calculator", name: "Smart Spin", tag: "Engineering Tools", description: "Precision analysis for CNC metal spinning, tooling profiles, and forming forces.", icon: "https://play-lh.googleusercontent.com/sSi-k7LFO7PsFKIDGTUT7Ob7ZjxxqetvONJB9HlxUC4gLUfrdycSOJ4Fn0tkWyi59MC9p6Uay8Cc-mLipzc4BQ=s256", installs: "10+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.metalspinning.calculator" },
+          { id: "com.ramzan.prayer.hadees", name: "Deenly", tag: "Islamic Lifestyle", description: "Prayer times, smart Azan alarms, Hadith library, Tilawat, and a 3D Qibla compass.", icon: "https://play-lh.googleusercontent.com/7G4JkHMQbROL6eYmu0JzwU6Hgn-XidPq19PWLAX1JKYmtcwqS5eySVjaxcvUG02xbvaJ8ZyB__ktDalTeklE-A=s256", installs: "100+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.ramzan.prayer.hadees" },
+          { id: "com.al.alishaat", name: "Al-Fajar", tag: "Islamic Audio Library", description: "Free, ad-free audio library of Tafseer, Dars-e-Hadith, Bayanat, and Tilawat with offline downloads.", icon: "https://play-lh.googleusercontent.com/yvnWiqA8FUJdkPYzUTYQMMhZY3nEjlLF8s1UnEZersHNb_Q-A1__mXqIuEFatx8EvNxXm3mDTDDkRlHXJM4VE8g=s256", installs: "50+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.al.alishaat" },
+          { id: "com.ludomaster.pk", name: "LudoMaster", tag: "Game", description: "Real-time multiplayer Ludo with private rooms, global leaderboard, and glass-morphic UI.", icon: "https://play-lh.googleusercontent.com/3IIXri1UggJlQ44xIyF5ZqLNkEks1UFpG_Wod_awlURE5-qchn3Us1Lu3feFm54JFh9BIwlJ4VM4b2zR6Jih2vs=s256", installs: "1,000+", score: 4.0, ratings: 10, url: "https://play.google.com/store/apps/details?id=com.ludomaster.pk" },
+          { id: "com.pdfviewer.pk", name: "PDF Viewer", tag: "Utility", description: "Fast, lightweight PDF viewer with offline reading, smooth zoom, and easy file management.", icon: "https://play-lh.googleusercontent.com/aLMot4kWBE60lR85cABGuDxfbpDfwbrzE6onKZ0GqS80IcrtxrQPWS0-g9BTNIIs0FMVdTvw8_6-eicwPmcPLcg=s256", installs: "50+", score: null, ratings: 0, url: "https://play.google.com/store/apps/details?id=com.pdfviewer.pk" }
+        ]
+      };
 
-      data.apps.forEach((app) => {
-        const card = document.createElement('div');
-        card.className = 'app-card';
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-        const ratingMarkup = (app.score && Number(app.score) > 0)
-          ? `<span class="star">★ ${Number(app.score).toFixed(1)}</span>`
-          : '';
+      function getTagClass(tag) {
+        if (tag.includes('Engineering')) return 'chip-eng';
+        if (tag.includes('Islamic')) return 'chip-islamic';
+        if (tag.includes('Utility') || tag.includes('Tool')) return 'chip-tool';
+        return 'chip-game';
+      }
 
-        card.innerHTML = `
-          <div>
-            <div class="app-card-header">
-              <img class="app-icon" src="${app.icon}" alt="${app.name}" loading="lazy" />
-              <div class="app-info">
-                <h3>${app.name}</h3>
-                <span class="app-pkg">${app.id}</span>
+      /* ---------- Count-up numbers ---------- */
+      function countUp(el, target, duration = 1400) {
+        if (reduceMotion) { el.textContent = target; return; }
+        const start = performance.now();
+        const from = 0;
+        function frame(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(from + (target - from) * eased);
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      /* ---------- Render app cards ---------- */
+      function renderAppCards(data) {
+        const grid = document.getElementById('appsGrid');
+        grid.innerHTML = '';
+
+        data.apps.forEach((app, i) => {
+          const card = document.createElement('article');
+          card.className = 'app-card reveal spot';
+          card.style.setProperty('--d', (i % 3) * 110 + 'ms');
+
+          const ratingMarkup = (app.score && Number(app.score) > 0)
+            ? `<span class="star">★ ${Number(app.score).toFixed(1)}</span>` : '';
+
+          card.innerHTML = `
+            <div>
+              <div class="app-card-header">
+                <img class="app-icon" src="${esc(app.icon)}" alt="${esc(app.name)} icon" loading="lazy" />
+                <div class="app-info">
+                  <h3>${esc(app.name)}</h3>
+                  <span class="app-pkg">${esc(app.id)}</span>
+                </div>
               </div>
+              <span class="category-chip ${getTagClass(app.tag)}">${esc(app.tag)}</span>
+              <p class="app-desc">${esc(app.description)}</p>
             </div>
-            <span class="category-chip ${getTagClass(app.tag)}">${app.tag}</span>
-            <p class="app-desc">${app.description}</p>
-          </div>
-          <div class="app-card-footer">
-            <div class="store-stats">
-              ${ratingMarkup}
-              <span>${app.installs}</span>
+            <div class="app-card-footer">
+              <div class="store-stats">
+                ${ratingMarkup}
+                <span>${esc(app.installs)}</span>
+              </div>
+              <a class="btn-store" href="${esc(app.url)}" target="_blank" rel="noopener">Install ↗</a>
             </div>
-            <a class="btn-store" href="${app.url}" target="_blank" rel="noopener">Install ↗</a>
-          </div>
-        `;
-        grid.appendChild(card);
+          `;
+          grid.appendChild(card);
+        });
+
+        observeReveals(grid.querySelectorAll('.reveal'));
+        countUp(document.getElementById('statApps'), data.apps.length);
+      }
+
+      fetch('./apps.json', { cache: 'no-store' })
+        .then((res) => { if (!res.ok) throw new Error('bad'); return res.json(); })
+        .then(renderAppCards)
+        .catch(() => renderAppCards(FALLBACK_DATA));
+
+      /* ---------- Typing effect ---------- */
+      const typedEl = document.getElementById('typed');
+      const words = ['CNC metal spinning CAM', 'Machining calculators', 'Islamic digital platforms', 'Real-time multiplayer games'];
+      if (reduceMotion) {
+        typedEl.textContent = words[0];
+      } else {
+        let wi = 0, ci = words[0].length, deleting = true;
+        const tick = () => {
+          const w = words[wi];
+          ci += deleting ? -1 : 1;
+          typedEl.textContent = w.slice(0, ci);
+          let delay = deleting ? 38 : 85;
+          if (!deleting && ci === w.length) { deleting = true; delay = 1700; }
+          else if (deleting && ci === 0) { deleting = false; wi = (wi + 1) % words.length; delay = 350; }
+          setTimeout(tick, delay);
+        };
+        setTimeout(tick, 1200);
+      }
+
+      /* ---------- Hero counters ---------- */
+      document.querySelectorAll('[data-count]').forEach((el) => {
+        const n = Number(el.dataset.count);
+        if (n > 0) countUp(el, n, 1200);
       });
 
-      document.getElementById('statApps').textContent = data.apps.length;
-    }
+      /* ---------- Reveal on scroll ---------- */
+      const revealIO = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            revealIO.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
 
-    fetch('./apps.json', { cache: 'no-store' })
-      .then(res => { if (!res.ok) throw new Error(); return res.json(); })
-      .then(renderAppCards)
-      .catch(() => renderAppCards(FALLBACK_DATA));
+      function observeReveals(nodes) {
+        nodes.forEach((n) => {
+          if (!revealIO) { n.classList.add('in'); return; }
+          revealIO.observe(n);
+        });
+      }
+      observeReveals(document.querySelectorAll('.reveal'));
 
-    const spotlight = document.getElementById('cursorSpotlight');
-    if (spotlight && window.matchMedia('(hover: hover)').matches) {
-      window.addEventListener('mousemove', (e) => {
-        spotlight.style.opacity = '1';
-        spotlight.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      /* ---------- Active nav highlight ---------- */
+      const navLinks = [...document.querySelectorAll('.nav-links a')];
+      const sectionIO = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' }) : null;
+      if (sectionIO) ['desktop-app', 'apps', 'about', 'journey', 'contact'].forEach((id) => {
+        const s = document.getElementById(id); if (s) sectionIO.observe(s);
       });
-      window.addEventListener('mouseleave', () => { spotlight.style.opacity = '0'; });
-    }
+
+      /* ---------- Scroll: progress bar, nav, back-to-top, timeline ---------- */
+      const progress = document.getElementById('scrollProgress');
+      const siteNav = document.getElementById('siteNav');
+      const toTop = document.getElementById('toTop');
+      const timeline = document.getElementById('timeline');
+      const tlNodes = [...document.querySelectorAll('.tl-node')];
+
+      function onScroll() {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+        siteNav.classList.toggle('scrolled', y > 20);
+        toTop.classList.toggle('show', y > 600);
+
+        if (timeline) {
+          const r = timeline.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const p = Math.min(Math.max((vh * 0.75 - r.top) / r.height, 0), 1);
+          timeline.style.setProperty('--p', p.toFixed(3));
+          tlNodes.forEach((n) => {
+            const nr = n.getBoundingClientRect();
+            n.classList.toggle('in', nr.top < vh * 0.7);
+          });
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+
+      /* ---------- Mobile menu ---------- */
+      const menuToggle = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navLinks');
+      menuToggle.addEventListener('click', () => {
+        const open = navMenu.classList.toggle('open');
+        menuToggle.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+      });
+      navMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }));
+
+      /* ---------- Pointer effects (desktop only) ---------- */
+      if (canHover && !reduceMotion) {
+        const glow = document.getElementById('cursorGlow');
+        window.addEventListener('pointermove', (e) => {
+          glow.style.opacity = '1';
+          glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+        }, { passive: true });
+        document.addEventListener('pointerleave', () => { glow.style.opacity = '0'; });
+
+        // Spotlight highlight that follows the pointer inside cards
+        document.addEventListener('pointermove', (e) => {
+          const card = e.target.closest && e.target.closest('.spot');
+          if (!card) return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+
+        // Gentle 3D tilt on hero avatar and desktop preview
+        const tiltMax = { 'avatarCard': 10, 'desktopVisual': 6 };
+        document.querySelectorAll('.tilt').forEach((el) => {
+          const max = tiltMax[el.id] || 8;
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            el.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) scale(1.02)`;
+          });
+          el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+        });
+      }
+
+      /* ---------- Buttons: magnetic hover ---------- */
+      if (canHover && !reduceMotion) {
+        document.querySelectorAll('.btn-gradient, .btn-glass').forEach((btn) => {
+          btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const x = e.clientX - r.left - r.width / 2;
+            const y = e.clientY - r.top - r.height / 2;
+            btn.style.transform = `translate(${x * 0.12}px, ${y * 0.22}px)`;
+          });
+          btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+        });
+      }
+    })();
   </script>
 </body>
 </html>
