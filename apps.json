@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T21:17:37Z",
+  "updated_at": "2026-12-14T13:46:37Z",
   "apps": [
     {
       "id": "com.machinist.toolbox",
@@ -68,7 +68,7 @@
       "tag": "Islamic Audio Library",
       "description": "Free, ad-free audio library of Tafseer, Dars-e-Hadith, Bayanat, and Tilawat with offline downloads.",
       "icon": "https://play-lh.googleusercontent.com/yvnWiqA8FUJdkPYzUTYQMMhZY3nEjlLF8s1UnEZersHNb_Q-A1__mXqIuEFatx8EvNxXm3mDTDDkRlHXJM4VE8g",
-      "installs": "50+",
+      "installs": "100+",
       "score": null,
       "ratings": null,
       "url": "https://play.google.com/store/apps/details?id=com.al.alishaat"
